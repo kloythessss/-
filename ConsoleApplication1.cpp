@@ -150,78 +150,128 @@ int main()
 
         // задание 5
 
+        //cout << "==================================" << endl;
+        //cout << "Задание 5 - Комплектация заказа со склада" << endl;
+
+        //int sklad[3][4] = {
+        //    { 10, 20, 30, 40 },
+        //    { 5, 10, 15, 20 },
+        //    { 15, 25, 35, 40 }
+        //};
+
+        //int zakaz[4];
+        //int nomer_sklada;
+        //bool hvataet = true;
+
+        //cout << "Исходные товары на складах: " << endl;
+        //for (int i = 0; i < 3; i++) {
+        //        cout << "Склад " << i + 1 << ": " << endl;
+        //        for (int j = 0; j < 4; j++) {
+        //            cout << sklad[i][j] << " "<< endl;
+        //        };
+        //}
+        //cout << "Введите номер склада(от 1 до 3): " << endl;
+        //cin >> nomer_sklada;
+
+        //cout << "введите кол-во товаров которые нужны(от0 до 60): " << endl;
+        //for (int j = 0; j < 4; j++) {
+        //    cin >> zakaz[j];
+        //}
+
+        //cout << "Выбранный склад: " << nomer_sklada << endl;
+        //cout << "Кол-во товаров который хотите купить: " << endl;
+        //
+        //for (int j = 0; j < 4; j++) {
+        //    cout << zakaz[j] << " " << endl;
+        //}
+        //
+
+        //for (int j = 0; j < 4; j++) {
+        //    if (sklad[nomer_sklada - 1][j] < zakaz[j]) {
+        //        hvataet = false; 
+        //    }
+        //}
+
+        //if (hvataet) {
+        //    cout << "\nРешение: Заказ выполнен успешно." << endl;
+        //    cout << "Реально выдано единиц каждого товара: "<< endl;
+        //    for (int j = 0; j < 4; j++) {
+        //        sklad[nomer_sklada - 1][j] -= zakaz[j]; 
+        //        cout << zakaz[j] << " "; 
+        //    }
+        //    
+        //}
+        //else {
+        //    cout << "Решение: Заказ отклонён." << endl;
+        //    cout << "Причина отказа (нехватка товаров):" << endl;
+        //    for (int j = 0; j < 4; j++) {
+        //        if (sklad[nomer_sklada - 1][j] < zakaz[j]) {
+        //            int nehvatka = zakaz[j] - sklad[nomer_sklada - 1][j];
+        //            cout << "- Товар " << j + 1 << ": не хватает " << nehvatka << " ед." << endl;
+        //        }
+        //    }
+        //    cout << "Реально выдано единиц каждого товара: 0 0 0 0" << endl;
+        //}
+
+        //cout << "\nОстатки всех складов после обработки:" << endl;
+        //for (int i = 0; i < 3; i++) {
+        //    cout << "Склад " << i + 1 << ": ";
+        //    for (int j = 0; j < 4; j++) {
+        //        cout << sklad[i][j] << " ";
+        //    }
+        //    cout << endl;
+        //}
+
+// Задание 6
         cout << "==================================" << endl;
-        cout << "Задание 5 - Комплектация заказа со склада" << endl;
+        cout << "Задание 6 - Поиск товаров в каталоге магазина" << endl;
 
-        int sklad[3][4] = {
-            { 10, 20, 30, 40 },
-            { 5, 10, 15, 20 },
-            { 15, 25, 35, 40 }
-        };
+        string tovar[3][4];
+        string poisk;
+        int vsego_sovp = 0;
+        int po_kateg[3] = { 0,0,0 };
 
-        int zakaz[4];
-        int nomer_sklada;
-        bool hvataet = true;
-
-        cout << "Исходные товары на складах: " << endl;
+        cout << "Введите названия 12-ти товаров: " << endl;
         for (int i = 0; i < 3; i++) {
-                cout << "Склад " << i + 1 << ": " << endl;
-                for (int j = 0; j < 4; j++) {
-                    cout << sklad[i][j] << " "<< endl;
-                };
-        }
-        cout << "Введите номер склада(от 1 до 3): " << endl;
-        cin >> nomer_sklada;
-
-        cout << "введите кол-во товаров которые нужны(от0 до 60): " << endl;
-        for (int j = 0; j < 4; j++) {
-            cin >> zakaz[j];
-        }
-
-        cout << "Выбранный склад: " << nomer_sklada << endl;
-        cout << "Кол-во товаров который хотите купить: " << endl;
-        
-        for (int j = 0; j < 4; j++) {
-            cout << zakaz[j] << " " << endl;
-        }
-        
-
-        for (int j = 0; j < 4; j++) {
-            if (sklad[nomer_sklada - 1][j] < zakaz[j]) {
-                hvataet = false; 
+            cout << "категория " << i + 1 << ": ";
+            for (int j = 0; j < 4;j++) {
+                cin >> tovar[i][j];
             }
         }
 
-        if (hvataet) {
-            cout << "\nРешение: Заказ выполнен успешно." << endl;
-            cout << "Реально выдано единиц каждого товара: "<< endl;
-            for (int j = 0; j < 4; j++) {
-                sklad[nomer_sklada - 1][j] -= zakaz[j]; 
-                cout << zakaz[j] << " "; 
-            }
-            
-        }
-        else {
-            cout << "Решение: Заказ отклонён." << endl;
-            cout << "Причина отказа (нехватка товаров):" << endl;
-            for (int j = 0; j < 4; j++) {
-                if (sklad[nomer_sklada - 1][j] < zakaz[j]) {
-                    int nehvatka = zakaz[j] - sklad[nomer_sklada - 1][j];
-                    cout << "- Товар " << j + 1 << ": не хватает " << nehvatka << " ед." << endl;
-                }
-            }
-            cout << "Реально выдано единиц каждого товара: 0 0 0 0" << endl;
-        }
-
-        // 5. Выводим остатки всех складов после обработки заказа
-        cout << "\nОстатки всех складов после обработки:" << endl;
+        cout << "Каталог товаров: " << endl;
         for (int i = 0; i < 3; i++) {
-            cout << "Склад " << i + 1 << ": ";
+            cout << "Категория " << i + 1 << ": ";
             for (int j = 0; j < 4; j++) {
-                cout << sklad[i][j] << " ";
+                cout << tovar[i][j] << " ";
             }
             cout << endl;
         }
+
+        cout << "введите название товара для поиска: " << endl;
+        cin >> poisk;
+        cout << "Товар который надо найти: " << poisk << endl;
+
+        cout << "Результаты поиска: " << endl;
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 4; j++) {
+                if (tovar[i][j] == poisk) {
+                    vsego_sovp++;
+                    po_kateg[i]++;
+                    cout << "Найдено: категория " << i + 1 << ", позиция " << j + 1 << endl;
+                }
+            }
+        }
+
+        if(vsego_sovp == 0) {
+            cout << "Искомый товар отсутствует в каталоге." << endl;
+        }
+
+        cout << "Общее количество совпадений: " << vsego_sovp << endl;
+        for (int i = 0; i < 3; i++) {
+            cout << "Совпадений в категории " << i + 1 << ": " << po_kateg[i] << endl;
+        }
+
 
 
 
