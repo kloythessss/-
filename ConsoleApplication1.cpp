@@ -193,8 +193,8 @@ int main()
         }
 
         if (hvataet) {
-            cout << "\nРешение: Заказ выполнен успешно." << endl;
-            cout << "Реально выдано единиц каждого товара: "<< endl;
+            cout << "\nЗаказ выполнен успешно." << endl;
+            cout << "Выдано каждого товара: "<< endl;
             for (int j = 0; j < 4; j++) {
                 sklad[nomer_sklada - 1][j] -= zakaz[j]; 
                 cout << zakaz[j] << " "; 
@@ -202,7 +202,7 @@ int main()
             
         }
         else {
-            cout << "Решение: Заказ отклонён." << endl;
+            cout << "Заказ отклонён." << endl;
             cout << "Причина отказа (нехватка товаров):" << endl;
             for (int j = 0; j < 4; j++) {
                 if (sklad[nomer_sklada - 1][j] < zakaz[j]) {
